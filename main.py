@@ -16,12 +16,27 @@ HEADERS = {
 }
 
 
+def pnu_to_jibun(pnu):
+    """
+    19자리 PNU(필지고유번호)에서 지번 문자열 추출
+    예: '4119610400102330013' -> '233-13'
+    예: '4119610400202330000' -> '산 233'
+    """
+    if not pnu or len(str(pnu)) != 19 or not str(pnu).isdigit():
+        return ""
+    s = str(pnu)
+    san = "산 " if s[10] == "2" else ""
+    bon = int(s[11:15])
+    bu = int(s[15:19])
+    if bon == 0:
+        return ""
+    return f"{san}{bon}-{bu}" if bu > 0 else f"{san}{bon}"
+
+
 def get_gu_dong_info(gu_full_name):
     """
     m.land API로 시/도 -> 시/군/구 -> 동 코드 및 좌표 추출
     반환: (gu_code, dongs_list)
-    - 2단어 지원: '인천시 연수구', '서울시 강남구'
-    - 3단어 지원: '경기도 부천시 오정구', '경기도 수원시 영통구'
     """
     parts = gu_full_name.strip().split()
     if len(parts) == 2:
@@ -86,10 +101,7 @@ def get_gu_dong_info(gu_full_name):
 
 
 def build_dong_grid_bboxes(lat, lon, delta=0.015, grid=2):
-    """
-    각 동의 중심 좌표 기준으로 영역을 grid x grid 격자로 분할
-    (delta=0.015: 타 지역 과다 유입 방지)
-    """
+    """각 동의 중심 좌표 기준으로 영역을 grid x grid 격자로 분할"""
     left_all = lon - delta
     right_all = lon + delta
     bottom_all = lat - delta
@@ -161,10 +173,7 @@ def fetch_api_in_browser(
 def fetch_bounded_articles_in_browser(
     page, dong_info, bbox, real_estate_types, trade_types, size=30
 ):
-    """
-    상가(D02) 등 비단지형 매물의 개별 매물 리스트를 페이지 끝까지 조회
-    (front-api/v1/article/boundedArticles - 실제 캡처 규격 반영)
-    """
+    """상가(D02) 등 비단지형 매물의 개별 매물 리스트를 페이지 끝까지 조회"""
     js_code = """
     async ({bbox, realEstateTypes, tradeTypes, size}) => {
         let allItems = [];
@@ -245,11 +254,36 @@ def fetch_bounded_articles_in_browser(
         return {"isSuccess": False, "error": str(e), "list": []}
 
 
+def fetch_article_pnu_in_browser(page, article_number):
+    """
+    상가 개별 매물번호로 PNU(필지고유번호 19자리) 조회
+    (front-api/v1/article/key?articleNumber=...)
+    """
+    js_code = """
+    async (articleNumber) => {
+        try {
+            const res = await fetch(`https://fin.land.naver.com/front-api/v1/article/key?articleNumber=${articleNumber}`, {
+                method: 'GET',
+                headers: { 'accept': 'application/json, text/plain, */*' }
+            });
+            if (!res.ok) return "";
+            const data = await res.json();
+            const r = data && data.result ? data.result : {};
+            const k = r.key || {};
+            return k.pnu || "";
+        } catch (e) {
+            return "";
+        }
+    }
+    """
+    try:
+        return page.evaluate(js_code, str(article_number)) or ""
+    except Exception:
+        return ""
+
+
 def fetch_complex_info_in_browser(page, complex_number):
-    """
-    단지번호로 단지명·상세주소(지번 포함)·좌표·단지스펙 조회
-    (실제 응답 규격: result.name, result.address.{city, division, sector, jibun, legalDivisionNumber})
-    """
+    """단지번호로 단지명·상세주소(지번 포함)·좌표·단지스펙 조회"""
     js_code = """
     async (complexNumber) => {
         try {
@@ -292,7 +326,7 @@ def fetch_complex_info_in_browser(page, complex_number):
 
 
 def fetch_complex_articles_in_browser(page, complex_number, trade_types, size=30):
-    """특정 단지의 개별 매물 리스트를 페이지 끝까지(lastInfo/hasNextPage) 모두 조회"""
+    """특정 단지의 개별 매물 리스트를 페이지 끝까지 모두 조회"""
     js_code = """
     async ({complexNumber, tradeTypes, size}) => {
         let allItems = [];
@@ -361,12 +395,7 @@ def parse_article_item(
     fallback_lon=None,
     fallback_addr="",
 ):
-    """
-    개별 매물 1건(dict)을 엑셀 1행으로 변환
-    - 단지형: complex_info에서 가져온 상세주소(지번 포함)와 단지명을 우선 적용
-    - 상가형: item.address 딕셔너리 내부 좌표/주소 파싱
-    - target_gu_prefix(예: '41196')와 맞지 않는 타 지역 매물은 None 반환(원천 차단)
-    """
+    """개별 매물 1건(dict)을 엑셀 1행으로 변환"""
     rep = item.get("representativeArticleInfo") or item
     price_info = rep.get("priceInfo") or {}
     space_info = rep.get("spaceInfo") or {}
@@ -379,7 +408,6 @@ def parse_article_item(
     complex_addr = c_info.get("address") or ""
     complex_legal_no = str(c_info.get("legalDivisionNumber") or "")
 
-    # 매물 내 address 딕셔너리 파싱 (주로 상가에서 사용)
     raw_addr = rep.get("address") or detail.get("address") or {}
     addr_coords = {}
     item_legal_no = ""
@@ -398,7 +426,7 @@ def parse_article_item(
     legal_dong_no = complex_legal_no or item_legal_no
     address = complex_addr or item_addr or fallback_addr or ""
 
-    # 타 지역 매물 원천 차단 (법정동코드 앞 5자리 기준)
+    # 타 지역 매물 원천 차단
     if target_gu_prefix and legal_dong_no and not legal_dong_no.startswith(target_gu_prefix):
         return None
 
@@ -422,6 +450,7 @@ def parse_article_item(
 
     return {
         "법정동코드": legal_dong_no,
+        "PNU": "",
         "주소": address,
         "위도": lat,
         "경도": lon,
@@ -503,17 +532,22 @@ def main():
 
     with sync_playwright() as p:
         browser = p.chromium.launch(
-            headless=False,
-            channel="chrome",
-            args=[
-                "--disable-blink-features=AutomationControlled",
-                "--no-sandbox",
-            ],
-        )
+                    headless=True,
+                    channel="chrome",
+                    args=[
+                        "--disable-blink-features=AutomationControlled",
+                        "--no-sandbox",
+                    ],
+                )
         context = browser.new_context(
-            viewport={"width": 1280, "height": 800},
-            locale="ko-KR",
-        )
+                    viewport={"width": 1280, "height": 800},
+                    locale="ko-KR",
+                    user_agent=(
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                        "AppleWebKit/537.36 (KHTML, like Gecko) "
+                        "Chrome/131.0.0.0 Safari/537.36"
+                    ),
+                )
         context.add_init_script(
             "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
         )
@@ -585,6 +619,29 @@ def main():
 
                     page.wait_for_timeout(int(random.uniform(900, 1400)))
 
+        # 상가 2단계: 중복 제거된 대상 지역 매물만 PNU 조회 -> 정확한 지번 주소 완성
+        if is_sangga and article_rows:
+            unique_map = {}
+            for r in article_rows:
+                ano = r.get("매물번호")
+                if ano and ano not in unique_map:
+                    unique_map[ano] = r
+
+            total_s = len(unique_map)
+            print(f"\n=== 상가 상세 지번(PNU) 조회 시작 (총 {total_s}건) ===")
+            article_rows = []
+            for i, (ano, row) in enumerate(unique_map.items(), start=1):
+                pnu = fetch_article_pnu_in_browser(page, ano)
+                jibun = pnu_to_jibun(pnu)
+                row["PNU"] = pnu
+                if jibun and row["주소"] and jibun not in row["주소"]:
+                    row["주소"] = f"{row['주소']} {jibun}".strip()
+                article_rows.append(row)
+                if i % 10 == 0 or i == total_s:
+                    print(f"  진행: {i}/{total_s} (최근: {row['주소']})")
+                page.wait_for_timeout(int(random.uniform(120, 250)))
+
+        # 단지형 2단계: 단지별 상세정보(지번 포함) + 개별 매물 전부 수집
         if not is_sangga and complex_meta:
             total_c = len(complex_meta)
             print(f"\n=== 개별 매물 수집 시작 (총 {total_c}개 단지) ===")
