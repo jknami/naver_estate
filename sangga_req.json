@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/boundedArticlesCount",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false},\"boundingBox\":{\"left\":126.753683853783,\"right\":126.80260734621447,\"top\":37.5453857397287,\"bottom\":37.520338157243444},\"precision\":14,\"userChannelType\":\"PC\"}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/map/articleClusters",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false},\"boundingBox\":{\"left\":126.753683853783,\"right\":126.80260734621447,\"top\":37.5453857397287,\"bottom\":37.520338157243444},\"precision\":14,\"userChannelType\":\"PC\"}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/boundedArticles",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false},\"boundingBox\":{\"left\":126.753683853783,\"right\":126.80260734621447,\"top\":37.5453857397287,\"bottom\":37.520338157243444},\"precision\":14,\"userChannelType\":\"PC\",\"articlePagingRequest\":{\"size\":30,\"articleSortType\":\"RANKING_DESC\",\"lastInfo\":[]}}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/boundedArticlesCount",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false},\"boundingBox\":{\"left\":126.74109467459556,\"right\":126.8154175796023,\"top\":37.55432633537035,\"bottom\":37.516276145777354},\"precision\":14,\"userChannelType\":\"PC\"}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/map/articleClusters",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false},\"boundingBox\":{\"left\":126.74109467459556,\"right\":126.8154175796023,\"top\":37.55432633537035,\"bottom\":37.516276145777354},\"precision\":14,\"userChannelType\":\"PC\"}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/boundedArticlesCount",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false},\"boundingBox\":{\"left\":126.73223127306392,\"right\":126.83015089712387,\"top\":37.56304840960867,\"bottom\":37.5129195009944},\"precision\":14,\"userChannelType\":\"PC\"}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/map/articleClusters",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false},\"boundingBox\":{\"left\":126.73223127306392,\"right\":126.83015089712387,\"top\":37.56304840960867,\"bottom\":37.5129195009944},\"precision\":14,\"userChannelType\":\"PC\"}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/legalDivisionArticleClusters",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false,\"legalDivisionNumbers\":[\"1150010700\",\"1150010800\",\"1150011200\",\"1150011300\",\"2823710500\",\"2824510400\",\"2824510500\",\"2824510600\",\"2824510700\",\"2824510900\",\"2824511000\",\"4119210400\",\"4119210500\",\"4119610100\",\"4119610200\",\"4119610300\",\"4119610400\",\"4119610500\",\"4119610600\",\"4119610700\",\"4119610800\"],\"legalDivisionType\":\"EUP\"}}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/legalDivisionArticleClusters",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false,\"legalDivisionNumbers\":[\"1150011200\",\"1150011300\",\"2824510400\",\"2824510700\",\"4119610100\",\"4119610400\",\"4119610500\",\"4119610600\",\"4119610700\",\"4119610800\"],\"legalDivisionType\":\"EUP\"}}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/boundedArticles",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false},\"boundingBox\":{\"left\":126.73223127306392,\"right\":126.83015089712387,\"top\":37.56304840960867,\"bottom\":37.5129195009944},\"precision\":13.471763138429093,\"userChannelType\":\"PC\",\"articlePagingRequest\":{\"size\":30,\"articleSortType\":\"RANKING_DESC\",\"lastInfo\":[]}}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/boundedArticlesCount",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false},\"boundingBox\":{\"left\":126.74724961012532,\"right\":126.81780538924693,\"top\":37.55389540139171,\"bottom\":37.51777407948177},\"precision\":13.471763138429093,\"userChannelType\":\"PC\"}"
+  },
+  {
+    "url": "https://fin.land.naver.com/front-api/v1/article/map/articleClusters",
+    "body": "{\"filter\":{\"tradeTypes\":[\"A1\",\"B1\"],\"realEstateTypes\":[\"D02\"],\"roomCount\":[],\"bathRoomCount\":[],\"optionTypes\":[],\"oneRoomShapeTypes\":[],\"moveInTypes\":[],\"filtersExclusiveSpace\":false,\"floorTypes\":[],\"directionTypes\":[],\"hasArticlePhoto\":false,\"isAuthorizedByOwner\":false,\"parkingTypes\":[],\"entranceTypes\":[],\"hasArticle\":false},\"boundingBox\":{\"left\":126.74724961012532,\"right\":126.81780538924693,\"top\":37.55389540139171,\"bottom\":37.51777407948177},\"precision\":13.471763138429093,\"userChannelType\":\"PC\"}"
+  }
+]

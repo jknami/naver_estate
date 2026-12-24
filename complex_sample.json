@@ -1,0 +1,52 @@
+{
+  "https://fin.land.naver.com/front-api/v1/complex?complexNumber=209917": {
+    "isSuccess": true,
+    "detailCode": "success",
+    "message": "",
+    "result": {
+      "name": "원종역월드메르디앙포레",
+      "type": "B01",
+      "address": {
+        "legalDivisionNumber": "4119610400",
+        "legalDivisionLevel": "EUP",
+        "city": "경기도",
+        "division": "부천시 오정구",
+        "sector": "원종동",
+        "jibun": "288외 21필지 일원"
+      },
+      "coordinates": {
+        "xCoordinate": 126.809222,
+        "yCoordinate": 37.522047
+      },
+      "totalHouseholdNumber": 164,
+      "leaseHouseholdNumber": 0,
+      "dongCount": 2,
+      "hasBuildingHoInfo": false,
+      "constructionCompany": "신성토건(주)",
+      "buildingUse": "공동주택",
+      "isServicedResidence": false,
+      "buildingRatioInfo": {
+        "floorAreaRatio": 0,
+        "buildingCoverageRatio": 0
+      },
+      "useApprovalDate": "202610",
+      "approvalElapsedYear": 1,
+      "parkingInfo": {
+        "totalParkingCount": 167,
+        "parkingCountPerHousehold": 1.01
+      },
+      "heatingAndCoolingInfo": {
+        "heatingAndCoolingSystemType": "HT001",
+        "heatingEnergyType": "HF001"
+      },
+      "monopolyRestrictionType": "N",
+      "isRestrictedTransferOfReconstructionAssociationMembership": false,
+      "isComplexTourExist": false,
+      "highestDongFloor": 10,
+      "lowestDongFloor": 5
+    }
+  },
+  "https://fin.land.naver.com/front-api/v1/complex/info?complexNumber=209917": {
+    "status": 404
+  }
+}

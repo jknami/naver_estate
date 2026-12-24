@@ -1,0 +1,11 @@
+[project]
+name = "naver-estate"
+version = "0.1.0"
+description = "Naver Real Estate commercial property (상가, SG) crawler PoC and Excel exporter"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32.0",
+    "pandas>=2.2.0",
+    "openpyxl>=3.1.5",
+    "playwright>=1.66.1",
+]
