@@ -33,6 +33,39 @@ def pnu_to_jibun(pnu):
     return f"{san}{bon}-{bu}" if bu > 0 else f"{san}{bon}"
 
 
+def normalize_floor_info(floor_info):
+    """
+    네이버 부동산 floorInfo 문자열(예: '1/5', 'B1/4', '지하1/4', '저/5')을
+    (층_정규화, 총층) 튜플로 변환
+    """
+    if not floor_info:
+        return "", ""
+    s = str(floor_info).strip()
+    if "/" in s:
+        raw_floor, raw_total = s.split("/", 1)
+        raw_floor = raw_floor.strip()
+        total_floor = raw_total.strip()
+    else:
+        raw_floor, total_floor = s, ""
+
+    upper = raw_floor.upper()
+    if upper.startswith("B") and upper[1:].isdigit():
+        floor_norm = f"지하{int(upper[1:])}층"
+    elif raw_floor.startswith("지하"):
+        floor_norm = raw_floor if raw_floor.endswith("층") else f"{raw_floor}층"
+    elif raw_floor.lstrip("-").isdigit():
+        num = int(raw_floor)
+        floor_norm = f"지하{abs(num)}층" if num < 0 else f"{num}층"
+    elif raw_floor in ("저", "중", "고"):
+        floor_norm = f"{raw_floor}층"
+    elif raw_floor:
+        floor_norm = raw_floor if raw_floor.endswith("층") else f"{raw_floor}층"
+    else:
+        floor_norm = ""
+
+    return floor_norm, total_floor
+
+
 def get_gu_dong_info(gu_full_name):
     """
     m.land API로 시/도 -> 시/군/구 -> 동 코드 및 좌표 추출
@@ -448,6 +481,9 @@ def parse_article_item(
         or fallback_lon
     )
 
+    raw_floor_info = detail.get("floorInfo") or rep.get("floorInfo")
+    floor_norm, total_floor = normalize_floor_info(raw_floor_info)
+
     return {
         "법정동코드": legal_dong_no,
         "PNU": "",
@@ -466,7 +502,9 @@ def parse_article_item(
         "계약/공급면적": space_info.get("supplySpace"),
         "전용면적": space_info.get("exclusiveSpace"),
         "동정보": rep.get("dongName") or detail.get("dongName"),
-        "층정보": detail.get("floorInfo") or rep.get("floorInfo"),
+        "층정보": raw_floor_info,
+        "층_정규화": floor_norm,
+        "총층": total_floor,
         "방향": detail.get("direction") or rep.get("direction"),
         "총세대수": c_info.get("totalHouseholdNumber", ""),
         "사용승인일": c_info.get("useApprovalDate", ""),
@@ -628,18 +666,28 @@ def main():
                     unique_map[ano] = r
 
             total_s = len(unique_map)
+            filtered_out = 0
             print(f"\n=== 상가 상세 지번(PNU) 조회 시작 (총 {total_s}건) ===")
             article_rows = []
             for i, (ano, row) in enumerate(unique_map.items(), start=1):
                 pnu = fetch_article_pnu_in_browser(page, ano)
+                # 2차 지역 필터링: PNU 앞 5자리로 타 지역 매물 최종 차단
+                if pnu and gu_prefix and not str(pnu).startswith(gu_prefix):
+                    filtered_out += 1
+                    continue
                 jibun = pnu_to_jibun(pnu)
                 row["PNU"] = pnu
-                if jibun and row["주소"] and jibun not in row["주소"]:
+                if not row["법정동코드"] and len(str(pnu)) >= 10:
+                    row["법정동코드"] = str(pnu)[:10]
+                addr_tokens = row["주소"].split() if row["주소"] else []
+                if jibun and row["주소"] and (not addr_tokens or addr_tokens[-1] != jibun):
                     row["주소"] = f"{row['주소']} {jibun}".strip()
                 article_rows.append(row)
                 if i % 10 == 0 or i == total_s:
                     print(f"  진행: {i}/{total_s} (최근: {row['주소']})")
                 page.wait_for_timeout(int(random.uniform(120, 250)))
+            if filtered_out:
+                print(f"  [2차 필터] PNU 기준 타 지역 매물 {filtered_out}건 제외")
 
         # 단지형 2단계: 단지별 상세정보(지번 포함) + 개별 매물 전부 수집
         if not is_sangga and complex_meta:
